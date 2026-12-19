@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИНЛП · «Навыки будущего» — Фактическая динамика 2023–2026</title>
+  <meta name="description" content="Фактический отчёт по данным GetCourse и соцсетей: рост онлайн-направления Института НЛП с нуля до 41,0 млн ₽ за 40 месяцев." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312161F'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2314A88B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F2F0EB;
+      --ink: #12161F;
+      --ink-muted: #5A6475;
+      --ink-light: #7B8596;
+      --border: #E5E1D8;
+      --emerald: #0E7C66;
+      --emerald-soft: #E7F4F1;
+      --emerald-bright: #14A88B;
+      --amber: #C87D18;
+      --amber-soft: #FDF5E6;
+      --crimson: #B83B3B;
+      --crimson-soft: #FCEEEE;
+      --dark-bg: #12161F;
+      --dark-surface: #1A202D;
+      --dark-border: rgba(255, 255, 255, 0.11);
+      --dark-ink: #F8F7F4;
+      --dark-muted: #A2AEBF;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(18, 22, 31, 0.04), 0 8px 24px rgba(18, 22, 31, 0.04);
+      --topbar-h: 58px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.48;
+      font-size: 15px;
+    }
+
+    h1, h2, h3, h4, .kpi-val, .num {
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(18, 22, 31, 0.08);
+      z-index: 120;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--emerald);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(248, 247, 244, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    body.on-dark-slide:not(.scroll-mode) .topbar {
+      background: rgba(18, 22, 31, 0.86);
+      border-bottom-color: var(--dark-border);
+      color: var(--dark-ink);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+    body.on-dark-slide:not(.scroll-mode) .brand-dot {
+      background: var(--emerald-bright);
+    }
+    .brand-sub {
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+    body.on-dark-slide:not(.scroll-mode) .brand-sub {
+      color: var(--dark-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slide-counter {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding: 0 6px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    body.on-dark-slide:not(.scroll-mode) .slide-counter {
+      color: var(--dark-muted);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    body.on-dark-slide:not(.scroll-mode) .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--dark-border);
+      color: var(--dark-ink);
+    }
+    body.on-dark-slide:not(.scroll-mode) .btn-ghost:hover {
+      border-color: var(--emerald-bright);
+      color: var(--emerald-bright);
+    }
+
+    /* Drawer / Slide Index */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 31, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(360px, 90vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 160;
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .drawer-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .drawer-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+      font-size: 13.5px;
+      color: var(--ink);
+      border: 1px solid transparent;
+    }
+    .drawer-item:hover {
+      background: var(--surface-soft);
+    }
+    .drawer-item.active {
+      background: var(--emerald-soft);
+      border-color: rgba(14, 124, 102, 0.25);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    .drawer-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--ink-light);
+      width: 22px;
+      flex-shrink: 0;
+    }
+    .drawer-item.active .drawer-num {
+      color: var(--emerald);
+    }
+
+    /* Deck container */
+    .deck {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Slide base (Deck Mode default) */
+    .slide {
+      position: fixed;
+      top: calc(var(--topbar-h) + 3px);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg);
+      color: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 28px 32px 84px;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 10;
+    }
+    .slide.dark {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+    }
+
+    /* Scroll Mode */
+    body.scroll-mode {
+      height: auto;
+      overflow-y: auto;
+    }
+    body.scroll-mode .deck {
+      height: auto;
+      padding-top: calc(var(--topbar-h) + 3px);
+    }
+    body.scroll-mode .slide {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+      overflow-y: visible;
+      min-height: auto;
+      padding: 56px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    body.scroll-mode .slide.dark {
+      border-bottom-color: var(--dark-border);
+    }
+    body.scroll-mode .bottom-nav {
+      display: none;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Slide Header */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+    }
+    .slide.dark .eyebrow {
+      color: var(--emerald-bright);
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(20, 168, 139, 0.14);
+      border: 1px solid rgba(20, 168, 139, 0.32);
+      color: #5CE0C4;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .slide-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slide-title {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .slide.dark .slide-title {
+      color: var(--dark-ink);
+    }
+    .hero-title {
+      font-size: clamp(32px, 4.6vw, 54px);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--dark-ink);
+      max-width: 900px;
+    }
+    .hero-title span {
+      color: var(--emerald-bright);
+    }
+    .slide-lead {
+      font-size: clamp(14.5px, 1.35vw, 16.5px);
+      color: var(--ink-muted);
+      max-width: 820px;
+      line-height: 1.52;
+    }
+    .slide.dark .slide-lead {
+      color: var(--dark-muted);
+    }
+
+    /* Cards & Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-2-asym {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .grid-2-rev {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slide.dark .card {
+      background: var(--dark-surface);
+      border-color: var(--dark-border);
+      box-shadow: none;
+    }
+    .card-emerald {
+      border-top: 3px solid var(--emerald);
+    }
+    .slide.dark .card-emerald {
+      border-top: 3px solid var(--emerald-bright);
+    }
+    .card-amber {
+      border-top: 3px solid var(--amber);
+    }
+    .card-crimson {
+      border-top: 3px solid var(--crimson);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .slide.dark .kpi-label {
+      color: var(--dark-muted);
+    }
+    .kpi-val {
+      font-size: clamp(26px, 2.8vw, 36px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .slide.dark .kpi-val {
+      color: var(--dark-ink);
+    }
+    .kpi-val.accent {
+      color: var(--emerald);
+    }
+    .slide.dark .kpi-val.accent {
+      color: var(--emerald-bright);
+    }
+    .kpi-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+    .slide.dark .kpi-sub {
+      color: var(--dark-muted);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      width: fit-content;
+      white-space: nowrap;
+    }
+    .badge-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .badge-crimson {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+    .badge-slate {
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+    }
+
+    /* Timeline (Slide 2) */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+    }
+    .tl-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .tl-step.highlight {
+      border-color: rgba(14, 124, 102, 0.45);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2FAF8 100%);
+    }
+    .tl-date {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald);
+      letter-spacing: 0.03em;
+    }
+    .tl-metric {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .tl-text {
+      font-size: 12.8px;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--emerald);
+      box-shadow: 0 1px 3px rgba(18, 22, 31, 0.08);
+    }
+
+    .sub-toggle {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .sub-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .sub-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 300px;
+    }
+    .chart-box-sm {
+      position: relative;
+      width: 100%;
+      height: 175px;
+    }
+    .chart-box-donut {
+      position: relative;
+      width: 100%;
+      height: 265px;
+    }
+
+    /* Offer growth strip (Slide 4) */
+    .offer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+    }
+    .offer-steps {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .offer-arrow {
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    /* Pull quote (Slide 5) */
+    .callout-banner {
+      background: var(--ink);
+      color: var(--dark-ink);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .callout-banner p {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Retention funnel bars (Slide 5) */
+    .funnel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .funnel-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .funnel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13.5px;
+    }
+    .funnel-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .funnel-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+    }
+
+    /* Audit Scorecard & Table (Slide 7) */
+    .score-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+    .score-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 2px;
+    }
+    .score-seg-ok { background: var(--emerald); }
+    .score-seg-partial { background: var(--amber); }
+    .score-seg-refuted { background: var(--crimson); }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+    }
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.42;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Mini stat rows */
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .stat-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .stat-row strong {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Footer note on Hero / Conclusion */
+    .dark-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--dark-border);
+      font-size: 12.5px;
+      color: var(--dark-muted);
+    }
+
+    /* Bottom Floating Nav (Deck Mode) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(18, 22, 31, 0.10);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    body.on-dark-slide:not(.scroll-mode) .bottom-nav {
+      background: rgba(26, 32, 45, 0.92);
+      border-color: var(--dark-border);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    body.on-dark-slide:not(.scroll-mode) .nav-btn {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--dark-border);
+      color: var(--dark-ink);
+    }
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 4px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(90, 100, 117, 0.32);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+    .dot.active {
+      width: 22px;
+      background: var(--emerald);
+    }
+    body.on-dark-slide:not(.scroll-mode) .dot {
+      background: rgba(255,255,255,0.24);
+    }
+    body.on-dark-slide:not(.scroll-mode) .dot.active {
+      background: var(--emerald-bright);
+    }
+
+    /* Utility */
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .muted {
+      color: var(--ink-muted);
+    }
+    .text-emerald {
+      color: var(--emerald);
+    }
+    .text-amber {
+      color: var(--amber);
+    }
+    .text-crimson {
+      color: var(--crimson);
+    }
+    .small-note {
+      font-size: 12.2px;
+      color: var(--ink-light);
+      line-height: 1.45;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2-asym, .grid-2-rev { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .topbar { padding: 0 12px; gap: 8px; }
+      .brand-sub, .brand-ext { display: none; }
+      .topbar-controls { gap: 6px; }
+      .slide-counter { font-size: 12px; padding: 0 2px; }
+      .btn-ghost { height: 30px; padding: 0 10px; font-size: 12px; }
+      .slide { padding: 18px 16px 86px; }
+      body.scroll-mode .slide { padding: 36px 16px; }
+      .grid-4, .grid-3, .grid-2, .timeline { grid-template-columns: 1fr; }
+      .chart-box { height: 245px; }
+      .chart-box-sm { height: 155px; }
+      .card { padding: 16px; }
+      .tabs { width: 100%; }
+      .tab-btn { flex: 1 1 auto; text-align: center; padding: 7px 10px; font-size: 12px; }
+      .btn-ghost span.hide-sm { display: none; }
+      th, td { padding: 9px 10px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body class="on-dark-slide">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>ИНЛП<span class="brand-ext"> · Навыки будущего</span></span>
+      <span class="brand-sub">| Фактический отчёт 2023–2026</span>
+    </div>
+    <div class="topbar-controls">
+      <span class="slide-counter" id="slideCounter">01 / 10</span>
+      <button class="btn-ghost" id="modeToggle" type="button" title="Переключить режим просмотра">
+        <span id="modeLabel">Прокрутка</span>
+      </button>
+      <button class="btn-ghost" id="indexToggle" type="button" title="Открыть оглавление">
+        <span>Оглавление</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Оглавление слайдов">
+    <div class="drawer-head">
+      <span class="drawer-title">Структура отчёта</span>
+      <button class="btn-ghost" id="drawerClose" type="button">Закрыть</button>
+    </div>
+    <ul class="drawer-list" id="drawerList"></ul>
+  </aside>
+
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: HERO -->
+    <section class="slide dark active" data-title="Главный тезис: с нуля до 41 млн ₽">
+      <div class="slide-inner">
+        <div class="eyebrow-pill">Фактический отчёт · GetCourse + Соцсети · 09.08.2023 — 19.12.2026</div>
+        <div class="slide-head" style="gap: 12px;">
+          <h1 class="hero-title">От нуля до <span>41,0 млн ₽</span> за 40 месяцев</h1>
+          <p class="slide-lead">
+            Как системная стратегия Екатерины Нечаевой построила онлайн-направление Института НЛП «Навыки будущего» — и почему выводы внешнего аудита Аглашевич разошлись с фактическими продажами в GetCourse.
+          </p>
+        </div>
+
+        <div class="grid-4" style="margin-top: 6px;">
+          <div class="card card-emerald">
+            <span class="kpi-label">Факт поступлений GetCourse</span>
+            <div class="kpi-val accent" style="font-size: clamp(22px, 2.2vw, 30px); white-space: nowrap;">0 → 41,0&nbsp;млн&nbsp;₽</div>
+            <p class="kpi-sub">4 271 подтверждённая оплата (без бонусов); законтрактовано <strong>43,96 млн ₽</strong> по оплаченным и частичным сделкам.</p>
+          </div>
+          <div class="card">
+            <span class="kpi-label">База с нуля (авг 2023)</span>
+            <div class="kpi-val">11 071</div>
+            <p class="kpi-sub">Пользователей в GetCourse и <strong>1 671</strong> уникальный платящий клиент. В 2026 приток регистраций вырос на <strong>+54%</strong>.</p>
+          </div>
+          <div class="card">
+            <span class="kpi-label">Доля повторных клиентов</span>
+            <div class="kpi-val accent">80,1%</div>
+            <p class="kpi-sub"><strong>32,84 млн ₽</strong> выручки принесли клиенты с 2+ покупками. Средний LTV — <strong>24 540 ₽</strong> (P90 — 80 100 ₽).</p>
+          </div>
+          <div class="card">
+            <span class="kpi-label">Проверка внешнего аудита</span>
+            <div class="kpi-val">67%</div>
+            <p class="kpi-sub"><strong>14 из 21</strong> проверяемого тезиса аудита Аглашевич не подтвердились полностью (аудит проводился без доступа к продажам).</p>
+          </div>
+        </div>
+
+        <div class="dark-footer" style="margin-top: 8px;">
+          <span>Для Михаила Пелехатого, партнёров Института НЛП и профессионального сообщества</span>
+          <span>Срез данных: 19 декабря 2026 (МСК) · Навигация: клавиши ← → или свайп</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: START FROM ZERO -->
+    <section class="slide" data-title="Точка старта: с нуля в августе 2023">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">02 · Хронология запуска</span>
+          <h2 class="slide-title">Точка старта: до августа 2023 онлайн-направление не работало</h2>
+          <p class="slide-lead">
+            Анализ логов GetCourse (<code>institut-nlp.online</code>) фиксирует точную хронологию: система строилась с пустой базы и одного первого онлайн-мероприятия до многопродуктовой школы.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-step">
+            <span class="tl-date">09.08.2023</span>
+            <div class="tl-metric">Старт с 0</div>
+            <p class="tl-text">Первые регистрации пользователей в аккаунте GetCourse. База — 0 контактов, регулярной онлайн-линейки нет.</p>
+          </div>
+          <div class="tl-step">
+            <span class="tl-date">18–20.08.2023</span>
+            <div class="tl-metric">86 900 ₽</div>
+            <p class="tl-text">Первое онлайн-мероприятие («Боевое НЛП. Пуленепробиваемый»): 11 оплат за 3 дня. Первая оплата — 18.08 в 21:41 МСК.</p>
+          </div>
+          <div class="tl-step">
+            <span class="tl-date">Август 2023</span>
+            <div class="tl-metric">232 750 ₽</div>
+            <p class="tl-text">Итог первого месяца: 28 оплат от 27 клиентов, 232 регистрации в базе, всего 1 платный продукт.</p>
+          </div>
+          <div class="tl-step">
+            <span class="tl-date">Осень 2023</span>
+            <div class="tl-metric">1,23 млн ₽</div>
+            <p class="tl-text">Запуск Клуба «Навыки будущего» (97 оплат за сен–дек). Итог 4,5 месяцев 2023 года: <strong>1,88 млн ₽</strong> и 1 057 человек в базе.</p>
+          </div>
+          <div class="tl-step highlight">
+            <span class="tl-date">2024 — 2026</span>
+            <div class="tl-metric">41,01 млн ₽</div>
+            <p class="tl-text">Системное масштабирование: 11,53 млн (2024) → 14,43 млн (2025) → 13,18 млн факт / <strong>15,10 млн ₽</strong> по контрактам (2026).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <strong style="font-family: var(--font-display); font-size: 14.5px;">Накопленные фактические поступления GetCourse (август 2023 — декабрь 2026)</strong>
+              <p class="small-note">41 месяц непрерывного роста от 232,8 тыс. ₽ до 41,01 млн ₽ (без учёта офлайн-поступлений и внешних площадок)</p>
+            </div>
+            <span class="badge badge-emerald">4 271 оплата · 1 671 плательщик</span>
+          </div>
+          <div class="chart-box-sm">
+            <canvas id="cumulativeChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: GROWTH DYNAMICS -->
+    <section class="slide" data-title="Динамика роста 2023–2026">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">03 · Финансовая и операционная динамика</span>
+          <h2 class="slide-title">Рост продолжается: осень 2026 дала +25,2% год к году</h2>
+          <p class="slide-lead">
+            По сопоставимым периодам (без неполного декабря) выручка растёт, а операционный объём — заказы, оплаты и приток базы — ускорился на 40–54%.
+          </p>
+        </div>
+
+        <div class="row-between">
+          <div class="tabs" role="tablist" id="growthTabs">
+            <button class="tab-btn active" data-tab="revenue" type="button">Выручка (2023–2026)</button>
+            <button class="tab-btn" data-tab="orders" type="button">Заказы (+54,5%) и оплаты (+40,2%)</button>
+            <button class="tab-btn" data-tab="users" type="button">Рост базы (0 → 11 071)</button>
+          </div>
+          <div class="sub-toggle" id="revSubToggle">
+            <button class="sub-btn active" data-mode="yearly" type="button">По годам</button>
+            <button class="sub-btn" data-mode="monthly" type="button">Помесячно</button>
+          </div>
+        </div>
+
+        <div class="grid-2-asym">
+          <div class="card">
+            <div class="row-between">
+              <strong id="growthChartTitle" style="font-family: var(--font-display); font-size: 15px;">Фактические поступления и законтрактованный объём по годам, млн ₽</strong>
+              <span class="badge badge-emerald" id="growthChartBadge">Янв–ноя: +3,7% YoY</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="growthChart"></canvas>
+            </div>
+            <p class="small-note" id="growthChartNote">2023 — неполный год (с 18.08). 2026 — фактические поступления по 18.12 (13,18 млн ₽); законтрактовано по оплаченным и частичным заказам уже 15,10 млн ₽ (на уровне всего 2025 года — 15,12 млн ₽).</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="card card-emerald" style="flex: 1;">
+              <span class="kpi-label">Осень 2026 vs Осень 2025 (сен–ноя)</span>
+              <div class="kpi-val accent">+25,2%</div>
+              <p class="kpi-sub"><strong>3 755 505 ₽</strong> против <strong>3 000 497 ₽</strong> (после комиссий платёжных систем). В период, когда внешний аудит говорил об «упадке», касса выросла на четверть.</p>
+            </div>
+            <div class="card" style="flex: 1;">
+              <span class="kpi-label">Сопоставимый год (январь–ноябрь)</span>
+              <div class="kpi-val">+3,7%</div>
+              <p class="kpi-sub"><strong>12 902 320 ₽</strong> (2026) против <strong>12 438 739 ₽</strong> (2025). По чистым поступлениям после комиссий: +3,6% (12,11 vs 11,69 млн ₽).</p>
+            </div>
+            <div class="card" style="flex: 1;">
+              <span class="kpi-label">Ускорение воронки в 2026</span>
+              <div class="stat-list" style="margin-top: 2px;">
+                <div class="stat-row"><span>Заказы (deals)</span><strong class="text-emerald">16 280 (+54,5%)</strong></div>
+                <div class="stat-row"><span>Полученные оплаты</span><strong class="text-emerald">1 679 (+40,2%)</strong></div>
+                <div class="stat-row"><span>Новые регистрации ГК</span><strong class="text-emerald">3 877 (+54,0%)</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PRODUCT ECOSYSTEM -->
+    <section class="slide" data-title="Продуктовая экосистема ×7,8">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">04 · Продуктовая экосистема</span>
+          <h2 class="slide-title">От 1 курса к системе из 210 платных офферов (×7,8)</h2>
+          <p class="slide-lead">
+            Стратегия сняла зависимость от разовых запусков: выстроена линейка от доступных практикумов и подписки Клуба до флагмана «Превосходство над злом».
+          </p>
+        </div>
+
+        <div class="offer-strip">
+          <span style="font-size: 13px; font-weight: 600; color: var(--ink-muted);">Уникальных оплаченных офферов в год:</span>
+          <div class="offer-steps">
+            <span>2023: <strong>27</strong></span>
+            <span class="offer-arrow">→</span>
+            <span>2024: <strong>154</strong></span>
+            <span class="offer-arrow">→</span>
+            <span>2025: <strong>200</strong></span>
+            <span class="offer-arrow">→</span>
+            <span class="text-emerald">2026: <strong>210</strong></span>
+            <span class="badge badge-emerald">×7,8 к старту</span>
+          </div>
+          <div class="sub-toggle" id="productToggle">
+            <button class="sub-btn active" data-pmode="flagships" type="button">Флагманы 2023–2026</button>
+            <button class="sub-btn" data-pmode="growers" type="button">Точки роста 2026</button>
+          </div>
+        </div>
+
+        <div class="grid-2-asym">
+          <div class="card">
+            <div class="row-between">
+              <strong id="prodChartTitle" style="font-family: var(--font-display); font-size: 15px;">Динамика ключевых продуктовых линеек по годам, млн ₽</strong>
+              <span class="badge badge-slate" id="prodChartBadge">GetCourse · фактические оплаты</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="productChart"></canvas>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="card card-emerald">
+              <div class="row-between">
+                <span class="kpi-label">Флагман №1</span>
+                <span class="badge badge-emerald">×3,6 за 2 года</span>
+              </div>
+              <strong style="font-family: var(--font-display); font-size: 17px;">«Превосходство над злом»</strong>
+              <div class="kpi-val accent" style="font-size: 26px;">5,17 млн ₽ <span style="font-size: 14px; font-weight: 600; color: var(--ink-muted);">в 2026</span></div>
+              <p class="kpi-sub">1,45 млн (2024) → 2,79 млн (2025) → <strong>5,17 млн ₽</strong> (2026, 437 оплат). Всего за 3 года: <strong>9,40 млн ₽</strong> (607 оплат).</p>
+            </div>
+
+            <div class="card">
+              <div class="row-between">
+                <span class="kpi-label">Подписное ядро</span>
+                <span class="badge badge-emerald">Рекорд 2026</span>
+              </div>
+              <strong style="font-family: var(--font-display); font-size: 17px;">Клуб «Навыки будущего»</strong>
+              <div class="kpi-val" style="font-size: 26px;">2,73 млн ₽ <span style="font-size: 14px; font-weight: 600; color: var(--ink-muted);">в 2026</span></div>
+              <p class="kpi-sub">Рост числа оплат в 2,4 раза (131 → <strong>319</strong>). Всего за 40 месяцев: <strong>8,48 млн ₽</strong> (701 оплата).</p>
+            </div>
+
+            <div class="card">
+              <span class="kpi-label">Быстрорастущие линейки 2026 (к 2025)</span>
+              <div class="stat-list">
+                <div class="stat-row"><span>Психологические защиты</span><strong class="text-emerald">35 → 319 тыс. ₽</strong></div>
+                <div class="stat-row"><span>Серый кардинал</span><strong class="text-emerald">84 → 313 тыс. ₽</strong></div>
+                <div class="stat-row"><span>Профайлинг мышления</span><strong class="text-emerald">113 → 267 тыс. ₽</strong></div>
+                <div class="stat-row"><span>Речевые стратегии / ДНК речи</span><strong class="text-emerald">69 → 109 тыс. ₽</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: RETENTION & LTV -->
+    <section class="slide" data-title="Главное доказательство: Retention и LTV">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">05 · Удержание клиентов и LTV</span>
+          <h2 class="slide-title">80,1% всей выручки приносят возвращающиеся клиенты</h2>
+        </div>
+
+        <div class="callout-banner">
+          <p>«Проект, который „угробили“, не получает 80% выручки от клиентов, осознанно покупающих снова и снова».</p>
+          <span class="badge" style="background: rgba(20, 168, 139, 0.2); color: #5CE0C4;">1 671 плательщик · 4 271 оплата</span>
+        </div>
+
+        <div class="grid-2-rev">
+          <div class="card">
+            <div class="row-between">
+              <strong style="font-family: var(--font-display); font-size: 15px;">Структура выручки GetCourse (41,01 млн ₽)</strong>
+              <span class="badge badge-emerald">32,84 млн ₽ — повторные</span>
+            </div>
+            <div class="chart-box-donut">
+              <canvas id="retentionDonut"></canvas>
+            </div>
+            <p class="small-note">
+              <strong>63,5% всей выручки (26,02 млн ₽)</strong> — это чистые 2-я, 3-я и последующие транзакции без учёта самой первой покупки клиента.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <strong style="font-family: var(--font-display); font-size: 15px;">Глубина повторных покупок среди 1 671 платящего клиента</strong>
+              <span class="badge badge-slate">Факт GetCourse</span>
+            </div>
+            <div class="funnel-list" style="margin-top: 4px;">
+              <div class="funnel-row">
+                <div class="funnel-meta"><span>Купили <strong>2 и более раз</strong></span><strong>40,6% <span class="muted" style="font-weight:500;">(679 чел.)</span></strong></div>
+                <div class="funnel-track"><div class="funnel-bar" style="width: 40.6%;"></div></div>
+              </div>
+              <div class="funnel-row">
+                <div class="funnel-meta"><span>Купили <strong>3 и более раз</strong></span><strong>24,9% <span class="muted" style="font-weight:500;">(416 чел.)</span></strong></div>
+                <div class="funnel-track"><div class="funnel-bar" style="width: 24.9%; opacity: 0.88;"></div></div>
+              </div>
+              <div class="funnel-row">
+                <div class="funnel-meta"><span>Купили <strong>5 и более раз</strong></span><strong>12,8% <span class="muted" style="font-weight:500;">(214 чел.)</span></strong></div>
+                <div class="funnel-track"><div class="funnel-bar" style="width: 12.8%; opacity: 0.76;"></div></div>
+              </div>
+              <div class="funnel-row">
+                <div class="funnel-meta"><span>Купили <strong>10 и более раз</strong> (ядро лояльности)</span><strong>4,9% <span class="muted" style="font-weight:500;">(82 чел.)</span></strong></div>
+                <div class="funnel-track"><div class="funnel-bar" style="width: 4.9%; opacity: 0.65;"></div></div>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 10px; gap: 10px;">
+              <div style="background: var(--surface-soft); padding: 12px; border-radius: 10px;">
+                <div class="kpi-label" style="font-size: 11px;">Средний LTV</div>
+                <div class="num" style="font-size: 20px; font-weight: 800; color: var(--emerald); margin-top: 2px;">24 540 ₽</div>
+                <div class="small-note">Медиана: 5 000 ₽</div>
+              </div>
+              <div style="background: var(--surface-soft); padding: 12px; border-radius: 10px;">
+                <div class="kpi-label" style="font-size: 11px;">Топ-10% (P90 LTV)</div>
+                <div class="num" style="font-size: 20px; font-weight: 800; margin-top: 2px;">80 100 ₽</div>
+                <div class="small-note">Высокий чек ядра</div>
+              </div>
+              <div style="background: var(--surface-soft); padding: 12px; border-radius: 10px;">
+                <div class="kpi-label" style="font-size: 11px;">Когорты 2023–24</div>
+                <div class="num" style="font-size: 20px; font-weight: 800; margin-top: 2px;">45,7–47,3%</div>
+                <div class="small-note">Повторных покупок</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SOCIAL CHANNELS & FUNNEL -->
+    <section class="slide" data-title="Соцсети и воронка (декабрь 2026)">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">06 · Социальные сети и воронка продаж</span>
+          <h2 class="slide-title">Живые каналы и измеримые продажи по UTM</h2>
+          <p class="slide-lead">
+            Только по видимым UTM-меткам за октябрь–ноябрь 2026 Telegram и VK принесли ≈1,03 млн ₽ оплаченных заказов, а YouTube после возобновления публикаций вырос в 11 раз.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-emerald">
+            <div class="row-between">
+              <strong style="font-family: var(--font-display); font-size: 16px;">YouTube <code>@online.nlpinstitute</code></strong>
+              <span class="badge badge-emerald">×11 просмотров после 28.11</span>
+            </div>
+            <div class="grid-3" style="gap: 10px;">
+              <div style="background: var(--surface-soft); padding: 10px; border-radius: 8px;">
+                <div class="small-note">Подписчики (19.12)</div>
+                <div class="num" style="font-size: 19px; font-weight: 800;">1 030</div>
+                <div class="small-note text-emerald">+33 за 16 дней</div>
+              </div>
+              <div style="background: var(--surface-soft); padding: 10px; border-radius: 8px;">
+                <div class="small-note">Просмотры (19.12)</div>
+                <div class="num" style="font-size: 19px; font-weight: 800;">155 506</div>
+                <div class="small-note text-emerald">+12,0% за 15 дней</div>
+              </div>
+              <div style="background: var(--surface-soft); padding: 10px; border-radius: 8px;">
+                <div class="small-note">Видео на канале</div>
+                <div class="num" style="font-size: 19px; font-weight: 800;">152</div>
+                <div class="small-note">122 Shorts + 30 длин.</div>
+              </div>
+            </div>
+            <div class="chart-box-sm" style="height: 155px; margin-top: 4px;">
+              <canvas id="youtubeChart"></canvas>
+            </div>
+            <p class="small-note">YouTube Studio (28.11–13.12 против 14–27.11): просмотры <strong>21 259 vs 1 919 (×11)</strong>, уникальный охват <strong>12 811 vs 1 532 (×8,4)</strong>, часы просмотра <strong>165,6 vs 41,5 (×4)</strong>.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="card">
+              <div class="row-between">
+                <strong style="font-family: var(--font-display); font-size: 15.5px;">VK <code>vk.com/nlpinstitut</code></strong>
+                <span class="badge badge-crimson">Пропущен в аудите</span>
+              </div>
+              <div class="stat-list">
+                <div class="stat-row"><span>Аудитория сообщества (04.12)</span><strong>112 144 участника</strong></div>
+                <div class="stat-row"><span>Активность в ноябре</span><strong>64 поста · медиана 4 802 просм.</strong></div>
+                <div class="stat-row"><span>Продажи по UTM (окт–ноя)</span><strong class="text-emerald">≈473 000 ₽ (51 заказ)</strong></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="row-between">
+                <strong style="font-family: var(--font-display); font-size: 15.5px;">Telegram <code>@transformationmind</code></strong>
+                <span class="badge badge-emerald">556 тыс. ₽ по UTM</span>
+              </div>
+              <div class="stat-list">
+                <div class="stat-row"><span>Проверенный срез (04.12)</span><strong>5 630 подписчиков</strong></div>
+                <div class="stat-row"><span>Регулярность в ноябре</span><strong>90 постов (30/30 дней · мед. 278)</strong></div>
+                <div class="stat-row"><span>Продажи по UTM (окт–ноя)</span><strong class="text-emerald">556 000 ₽ (121 заказ)</strong></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="row-between">
+                <strong style="font-family: var(--font-display); font-size: 15.5px;">Вебинары и эфиры (окт–ноя 2026)</strong>
+                <span class="badge badge-emerald">Регистрации ×2</span>
+              </div>
+              <p class="kpi-sub">
+                Регистрации выросли с <strong>275</strong> (окт) до <strong>565</strong> (ноя). Конверсия в оплату за 14 дней: окт <strong>14,3%</strong> (340 205 ₽), ноя закрытое окно <strong>9,8%</strong> (201 726 ₽). Instagram (04.12): <code>@institut_nlp_moskva</code> 40,2 тыс. (закреп Reels 369 тыс.), <code>@mikhail.pelekhaty</code> 93,6 тыс.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: AUDIT VS REALITY -->
+    <section class="slide" data-title="Внешний аудит Аглашевич vs факты">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">07 · Сверка внешнего аудита с GetCourse</span>
+          <h2 class="slide-title">67% выводов аудита Аглашевич не подтвердились данными</h2>
+          <p class="slide-lead">
+            Из 21 проверяемого утверждения подтвердились 7 (33%), ещё 12 оказались частичными или завышенными, а 2 полностью опровергнуты фактами.
+          </p>
+        </div>
+
+        <div class="score-bar-wrap">
+          <div class="row-between" style="font-size: 13px;">
+            <span><strong>Итог верификации 21 тезиса:</strong></span>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+              <span><strong class="text-emerald">7</strong> подтвердились (33%)</span>
+              <span><strong class="text-amber">12</strong> частично / завышены (57%)</span>
+              <span><strong class="text-crimson">2</strong> опровергнуты / пропущены (10%)</span>
+            </div>
+          </div>
+          <div class="score-bar">
+            <div class="score-seg-ok" style="width: 33.3%;"></div>
+            <div class="score-seg-partial" style="width: 57.1%;"></div>
+            <div class="score-seg-refuted" style="width: 9.6%;"></div>
+          </div>
+        </div>
+
+        <div class="tabs" id="auditTabs">
+          <button class="tab-btn active" data-filter="all" type="button">Все ключевые пункты (8)</button>
+          <button class="tab-btn" data-filter="refuted" type="button">Опровергнуто / Пропущено (2)</button>
+          <button class="tab-btn" data-filter="partial" type="button">Завышено / Без контекста (6)</button>
+          <button class="tab-btn" data-filter="distortions" type="button">4 системных искажения</button>
+        </div>
+
+        <div class="table-wrap" id="auditTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 19%;">Тема</th>
+                <th style="width: 27%;">Тезис внешнего аудита</th>
+                <th style="width: 42%;">Подтверждённые факты (GetCourse / соцсети)</th>
+                <th style="width: 12%;">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2 hidden" id="auditDistortionsWrap">
+          <div class="card card-crimson">
+            <span class="badge badge-crimson">Искажение 1 · Внутренний контекст</span>
+            <strong style="font-family: var(--font-display); font-size: 15.5px;">Техническая пауза на YouTube (05–24.11) принята за «мёртвый канал»</strong>
+            <p class="kpi-sub">Аудит зафиксировал провал публикаций в ноябре, не зная о технической паузе. Сразу после возобновления 28.11 просмотры выросли <strong>×11</strong> (21 259 vs 1 919), а канал достиг 155 506 просмотров и 1 030 подписчиков.</p>
+          </div>
+          <div class="card card-crimson">
+            <span class="badge badge-crimson">Искажение 2 · Слепое пятно</span>
+            <strong style="font-family: var(--font-display); font-size: 15.5px;">Полностью пропущен крупнейший канал VK (112 тыс. участников)</strong>
+            <p class="kpi-sub">Исключение сообщества <code>vk.com/nlpinstitut</code> (медиана 4 802 просмотра, ≈473 тыс. ₽ по UTM за окт–ноя) исказило всю картину долей аудитории и конверсии соцсетей.</p>
+          </div>
+          <div class="card card-amber">
+            <span class="badge badge-amber">Искажение 3 · Структура чека</span>
+            <strong style="font-family: var(--font-display); font-size: 15.5px;">Снижение среднего платежа (12 042 → 7 847 ₽) — это рост линейки, а не спад</strong>
+            <p class="kpi-sub">Средний платёж снизился из-за расширения подписки Клуба (×2,4 оплат) и доступных практикумов, при одновременном росте числа оплат на <strong>+40,2%</strong> и росте флагмана «Превосходство над злом» до <strong>5,17 млн ₽</strong>.</p>
+          </div>
+          <div class="card card-amber">
+            <span class="badge badge-amber">Искажение 4 · Неучтённая лояльность и конфликт интересов</span>
+            <strong style="font-family: var(--font-display); font-size: 15.5px;">Треть продаж без UTM — это повторная база; автор аудита продаёт свои сервисы</strong>
+            <p class="kpi-sub">843 675 ₽ за окт–ноя пришли без UTM — в основном от лояльной базы и прямых переходов. Дополнительно, автор аудита предлагает собственные боты, курсы и площадку, что лишает оценку статуса независимой экспертизы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: HONEST GROWTH AREAS -->
+    <section class="slide" data-title="Честные зоны роста на 2027">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">08 · Управленческая прозрачность</span>
+          <h2 class="slide-title">Три реальные зоны роста, которые мы видим сами</h2>
+          <p class="slide-lead">
+            Объективная картина не скрывает операционных задач. Эти направления требуют системного усиления поверх уже работающего фундамента — без ломки успешной стратегии.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-amber">
+            <span class="badge badge-amber">Приоритет 1 · Аналитика</span>
+            <h3 style="font-size: 18px; line-height: 1.25;">Сквозная UTM-разметка всех касаний</h3>
+            <p class="kpi-sub">
+              Треть оплат за октябрь–ноябрь (<strong>843 675 ₽</strong>) поступила без UTM-меток, что затрудняет быструю оценку окупаемости отдельных постов.
+            </p>
+            <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);">
+              <div class="small-note"><strong class="text-emerald">Уже сделано:</strong> доля сокращателя <code>clck.ru</code> в Telegram снижена с 25–57% до <strong>10%</strong> в ноябре и <strong>0%</strong> в декабре (48% прямых ссылок на GetCourse).</div>
+            </div>
+          </div>
+
+          <div class="card card-amber">
+            <span class="badge badge-amber">Приоритет 2 · Новые клиенты</span>
+            <h3 style="font-size: 18px; line-height: 1.25;">Масштабирование притока новых плательщиков</h3>
+            <p class="kpi-sub">
+              Приток новых платящих клиентов стабилен (<strong>457</strong> в 2026 против <strong>458</strong> в 2025), но основную кассу вебинаров сегодня обеспечивают повторные клиенты.
+            </p>
+            <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);">
+              <div class="small-note"><strong class="text-emerald">Точка рычага:</strong> конверсия холодной аудитории на эфирах сейчас <strong>2–3%</strong> — усиление первого шага и онбординга даст кратный прирост к уже мощному LTV.</div>
+            </div>
+          </div>
+
+          <div class="card card-amber">
+            <span class="badge badge-amber">Приоритет 3 · Трафик и витрина</span>
+            <h3 style="font-size: 18px; line-height: 1.25;">Конвертация нового трафика YouTube Shorts и упрощение тарифов</h3>
+            <p class="kpi-sub">
+              После возобновления публикаций YouTube дал <strong>×11</strong> просмотров и <strong>×8,4</strong> уникального охвата (12 811 человек за 16 дней).
+            </p>
+            <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);">
+              <div class="small-note"><strong class="text-emerald">Следующий шаг:</strong> встроить чёткий маршрут из Shorts в базу GetCourse и упростить разрозненную линейку тарифов Клуба и двух библиотек.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--surface-soft); box-shadow: none;">
+          <p style="font-size: 14px; color: var(--ink);">
+            <strong>Ключевой принцип:</strong> все три задачи — это оптимизация растущего актива (<code>+25,2%</code> осенью, <code>80,1%</code> повторной выручки), а не «спасение провального проекта».
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: METHODOLOGY -->
+    <section class="slide" data-title="Методология и прозрачность данных">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">09 · Методология и проверяемость</span>
+          <h2 class="slide-title">Прозрачная сверка: откуда взята каждая цифра</h2>
+          <p class="slide-lead">
+            Все финансовые показатели выгружены напрямую из аккаунта GetCourse <code>institut-nlp.online</code> в режиме только чтение. В качестве главной цифры используется самый строгий, консервативный контур.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Финансовый контур</th>
+                <th style="width: 18%;">Сумма, ₽</th>
+                <th style="width: 58%;">Что включает и как используется в отчёте</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: #F3FAF8;">
+                <td><strong>Фактические поступления («Сумма», статус «Получен»)</strong></td>
+                <td><strong class="num text-emerald" style="font-size: 16px;">41 005 704 ₽</strong></td>
+                <td><strong>Главная цифра отчёта.</strong> 4 271 подтверждённый денежный платёж без бонусных списаний. После вычета комиссий платёжных систем («Получено») — <strong>38 498 625 ₽</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Поле «Оплачено» по заказам (deals)</strong></td>
+                <td><strong class="num" style="font-size: 15px;">42 133 492 ₽</strong></td>
+                <td>Сумма оплат по 40 901 заказу за 18.08.2023–19.12.2026. Разница с денежными платежами (≈1,13 млн ₽) — оплаты с бонусного баланса клиентов.</td>
+              </tr>
+              <tr>
+                <td><strong>Законтрактованная стоимость оплаченных и частичных сделок</strong></td>
+                <td><strong class="num" style="font-size: 15px;">43 959 014 ₽</strong></td>
+                <td>Полная стоимость сделок с подтверждённой оплатой, включая 28 частично оплаченных заказов на 2 465 700 ₽ (1 069 351 ₽ уже получено, ≈1,40 млн ₽ в рассрочках/доплатах).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="kpi-label">Временные границы GetCourse</span>
+            <div class="stat-list">
+              <div class="stat-row"><span>Платежи</span><strong>18.08.2023 – 18.12.2026</strong></div>
+              <div class="stat-row"><span>База пользователей</span><strong>09.08.2023 – 13.12.2026</strong></div>
+              <div class="stat-row"><span>Заказы (deals)</span><strong>18.08.2023 – 19.12.2026</strong></div>
+            </div>
+          </div>
+          <div class="card">
+            <span class="kpi-label">Источники по соцсетям</span>
+            <p class="kpi-sub">
+              YouTube Studio (сравнение периодов 14–27.11 и 28.11–13.12.2026) и публичный срез <code>@online.nlpinstitute</code> на 19.12.2026; верификация VK, Telegram, Instagram и UTM-продаж за октябрь–ноябрь на 04.12.2026.
+            </p>
+          </div>
+          <div class="card">
+            <span class="kpi-label">Периметр и приватность</span>
+            <p class="kpi-sub">
+              В расчётах <strong>нет персональных данных клиентов</strong> (используются только обезличенные агрегаты). Офлайн-поступления, прямые переводы и внешние площадки в счётчик 41,01 млн ₽ не включены.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: CONCLUSION -->
+    <section class="slide dark" data-title="Резюме для партнёров ИНЛП">
+      <div class="slide-inner">
+        <div class="eyebrow-pill">10 · Итог для партнёров Института НЛП</div>
+        <div class="slide-head" style="gap: 10px;">
+          <h2 class="hero-title" style="font-size: clamp(28px, 3.8vw, 44px);">Стратегия создала <span>растущий актив</span> — важно сохранить импульс</h2>
+          <p class="slide-lead">
+            Факты GetCourse снимают любые сомнения в результативности проделанной работы: за 40 месяцев онлайн-направление прошло путь от нулевой точки до устойчивой бизнес-системы с высокой лояльностью клиентов.
+          </p>
+        </div>
+
+        <div class="grid-3" style="margin-top: 6px;">
+          <div class="card card-emerald">
+            <span class="kpi-label">01 · Что построено</span>
+            <h3 style="font-size: 19px; color: var(--dark-ink);">Онлайн-школа с нуля</h3>
+            <p class="kpi-sub">
+              <strong>41,01 млн ₽</strong> подтверждённой кассы (43,96 млн ₽ по контрактам), <strong>11 071</strong> человек в базе, <strong>1 671</strong> платящий клиент и <strong>210</strong> платных офферов в год вместо одного курса в августе 2023.
+            </p>
+          </div>
+          <div class="card card-emerald">
+            <span class="kpi-label">02 · Почему стратегия работает</span>
+            <h3 style="font-size: 19px; color: var(--dark-ink);">Доверие клиентов в цифрах</h3>
+            <p class="kpi-sub">
+              <strong>80,1%</strong> выручки приносят возвращающиеся клиенты (40,6% покупают повторно, средний LTV <strong>24 540 ₽</strong>). «Превосходство над злом» выросло в <strong>3,6 раза</strong> за 2 года, Клуб вышел на рекорд <strong>2,73 млн ₽</strong>.
+            </p>
+          </div>
+          <div class="card card-emerald">
+            <span class="kpi-label">03 · Что на кону сейчас</span>
+            <h3 style="font-size: 19px; color: var(--dark-ink);">Сохранение темпа +25%</h3>
+            <p class="kpi-sub">
+              Осень 2026 показала <strong>+25,2%</strong> год к году, заказы выросли на <strong>+54,5%</strong>, YouTube ускорился в <strong>11 раз</strong>. Опираясь на реальные данные GetCourse, а не на внешний аудит без продаж, этот темп можно уверенно масштабировать в 2027 году.
+            </p>
+          </div>
+        </div>
+
+        <div class="dark-footer" style="margin-top: 10px;">
+          <span>Институт НЛП · «Навыки будущего» · Фактический отчёт 2023–2026</span>
+          <span>Подготовлено на основе выгрузок GetCourse и соцсетей · 19 декабря 2026 (МСК)</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav" aria-label="Навигация по слайдам">
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="Предыдущий слайд">←</button>
+    <div class="dots" id="dotsContainer"></div>
+    <button class="nav-btn" id="nextBtn" type="button" aria-label="Следующий слайд">→</button>
+  </nav>
+
+  <script>
+    const DATA = {"yearly": [{"year": "2023", "revenue_rub": 1877271, "net_received_rub": 1786623, "payments_count": 245, "unique_payers": 175, "new_payers": 175, "avg_payment_rub": 7662, "new_users": 1057, "distinct_paid_offers": 27, "note": "с 18.08.2023"}, {"year": "2024", "revenue_rub": 11525702, "net_received_rub": 10744421, "payments_count": 1149, "unique_payers": 631, "new_payers": 581, "avg_payment_rub": 10031, "new_users": 3619, "distinct_paid_offers": 154, "note": "полный год"}, {"year": "2025", "revenue_rub": 14426800, "net_received_rub": 13593364, "payments_count": 1198, "unique_payers": 635, "new_payers": 458, "avg_payment_rub": 12042, "new_users": 2518, "distinct_paid_offers": 200, "note": "полный год"}, {"year": "2026", "revenue_rub": 13175931, "net_received_rub": 12374216, "payments_count": 1679, "unique_payers": 669, "new_payers": 457, "avg_payment_rub": 7847, "new_users": 3877, "distinct_paid_offers": 210, "note": "по 18.12.2026"}], "monthly": [{"month": "2023-08", "revenue_rub": 232750, "net_received_rub": 221907, "payments_count": 28, "unique_payers": 27, "new_payers": 27, "repeat_payers": 0, "new_users": 232, "cumulative_revenue_rub": 232750, "cumulative_users": 232, "cumulative_payers": 27, "partial": true}, {"month": "2023-09", "revenue_rub": 354870, "net_received_rub": 340229, "payments_count": 37, "unique_payers": 34, "new_payers": 28, "repeat_payers": 6, "new_users": 278, "cumulative_revenue_rub": 587620, "cumulative_users": 510, "cumulative_payers": 55, "partial": false}, {"month": "2023-10", "revenue_rub": 292291, "net_received_rub": 279165, "payments_count": 32, "unique_payers": 32, "new_payers": 16, "repeat_payers": 16, "new_users": 91, "cumulative_revenue_rub": 879911, "cumulative_users": 601, "cumulative_payers": 71, "partial": false}, {"month": "2023-11", "revenue_rub": 435004, "net_received_rub": 413915, "payments_count": 80, "unique_payers": 72, "new_payers": 53, "repeat_payers": 19, "new_users": 268, "cumulative_revenue_rub": 1314915, "cumulative_users": 869, "cumulative_payers": 124, "partial": false}, {"month": "2023-12", "revenue_rub": 562356, "net_received_rub": 531407, "payments_count": 68, "unique_payers": 65, "new_payers": 51, "repeat_payers": 14, "new_users": 188, "cumulative_revenue_rub": 1877271, "cumulative_users": 1057, "cumulative_payers": 175, "partial": false}, {"month": "2024-01", "revenue_rub": 413010, "net_received_rub": 393867, "payments_count": 41, "unique_payers": 40, "new_payers": 32, "repeat_payers": 8, "new_users": 261, "cumulative_revenue_rub": 2290281, "cumulative_users": 1318, "cumulative_payers": 207, "partial": false}, {"month": "2024-02", "revenue_rub": 527895, "net_received_rub": 504984, "payments_count": 112, "unique_payers": 100, "new_payers": 70, "repeat_payers": 30, "new_users": 688, "cumulative_revenue_rub": 2818176, "cumulative_users": 2006, "cumulative_payers": 277, "partial": false}, {"month": "2024-03", "revenue_rub": 887015, "net_received_rub": 829490, "payments_count": 163, "unique_payers": 144, "new_payers": 109, "repeat_payers": 35, "new_users": 365, "cumulative_revenue_rub": 3705191, "cumulative_users": 2371, "cumulative_payers": 386, "partial": false}, {"month": "2024-04", "revenue_rub": 989870, "net_received_rub": 931492, "payments_count": 123, "unique_payers": 109, "new_payers": 68, "repeat_payers": 41, "new_users": 238, "cumulative_revenue_rub": 4695061, "cumulative_users": 2609, "cumulative_payers": 454, "partial": false}, {"month": "2024-05", "revenue_rub": 709116, "net_received_rub": 666660, "payments_count": 118, "unique_payers": 86, "new_payers": 38, "repeat_payers": 48, "new_users": 170, "cumulative_revenue_rub": 5404177, "cumulative_users": 2779, "cumulative_payers": 492, "partial": false}, {"month": "2024-06", "revenue_rub": 780410, "net_received_rub": 738213, "payments_count": 65, "unique_payers": 58, "new_payers": 27, "repeat_payers": 31, "new_users": 426, "cumulative_revenue_rub": 6184587, "cumulative_users": 3205, "cumulative_payers": 519, "partial": false}, {"month": "2024-07", "revenue_rub": 1479020, "net_received_rub": 1361231, "payments_count": 124, "unique_payers": 105, "new_payers": 57, "repeat_payers": 48, "new_users": 242, "cumulative_revenue_rub": 7663607, "cumulative_users": 3447, "cumulative_payers": 576, "partial": false}, {"month": "2024-08", "revenue_rub": 374710, "net_received_rub": 351432, "payments_count": 46, "unique_payers": 40, "new_payers": 12, "repeat_payers": 28, "new_users": 57, "cumulative_revenue_rub": 8038317, "cumulative_users": 3504, "cumulative_payers": 588, "partial": false}, {"month": "2024-09", "revenue_rub": 686093, "net_received_rub": 640744, "payments_count": 18, "unique_payers": 18, "new_payers": 6, "repeat_payers": 12, "new_users": 194, "cumulative_revenue_rub": 8724410, "cumulative_users": 3698, "cumulative_payers": 594, "partial": false}, {"month": "2024-10", "revenue_rub": 1157310, "net_received_rub": 1061052, "payments_count": 80, "unique_payers": 66, "new_payers": 36, "repeat_payers": 30, "new_users": 224, "cumulative_revenue_rub": 9881720, "cumulative_users": 3922, "cumulative_payers": 630, "partial": false}, {"month": "2024-11", "revenue_rub": 1719846, "net_received_rub": 1562072, "payments_count": 137, "unique_payers": 123, "new_payers": 69, "repeat_payers": 54, "new_users": 420, "cumulative_revenue_rub": 11601566, "cumulative_users": 4342, "cumulative_payers": 699, "partial": false}, {"month": "2024-12", "revenue_rub": 1801407, "net_received_rub": 1703184, "payments_count": 122, "unique_payers": 102, "new_payers": 57, "repeat_payers": 45, "new_users": 334, "cumulative_revenue_rub": 13402973, "cumulative_users": 4676, "cumulative_payers": 756, "partial": false}, {"month": "2025-01", "revenue_rub": 1705825, "net_received_rub": 1593504, "payments_count": 111, "unique_payers": 93, "new_payers": 52, "repeat_payers": 41, "new_users": 181, "cumulative_revenue_rub": 15108798, "cumulative_users": 4857, "cumulative_payers": 808, "partial": false}, {"month": "2025-02", "revenue_rub": 1361730, "net_received_rub": 1300611, "payments_count": 106, "unique_payers": 98, "new_payers": 59, "repeat_payers": 39, "new_users": 170, "cumulative_revenue_rub": 16470528, "cumulative_users": 5027, "cumulative_payers": 867, "partial": false}, {"month": "2025-03", "revenue_rub": 1200920, "net_received_rub": 1140566, "payments_count": 46, "unique_payers": 37, "new_payers": 12, "repeat_payers": 25, "new_users": 141, "cumulative_revenue_rub": 17671448, "cumulative_users": 5168, "cumulative_payers": 879, "partial": false}, {"month": "2025-04", "revenue_rub": 1179845, "net_received_rub": 1084274, "payments_count": 99, "unique_payers": 83, "new_payers": 40, "repeat_payers": 43, "new_users": 176, "cumulative_revenue_rub": 18851293, "cumulative_users": 5344, "cumulative_payers": 919, "partial": false}, {"month": "2025-05", "revenue_rub": 848840, "net_received_rub": 818122, "payments_count": 53, "unique_payers": 51, "new_payers": 21, "repeat_payers": 30, "new_users": 440, "cumulative_revenue_rub": 19700133, "cumulative_users": 5784, "cumulative_payers": 940, "partial": false}, {"month": "2025-06", "revenue_rub": 1435984, "net_received_rub": 1305850, "payments_count": 96, "unique_payers": 81, "new_payers": 37, "repeat_payers": 44, "new_users": 165, "cumulative_revenue_rub": 21136117, "cumulative_users": 5949, "cumulative_payers": 977, "partial": false}, {"month": "2025-07", "revenue_rub": 811195, "net_received_rub": 765179, "payments_count": 88, "unique_payers": 72, "new_payers": 35, "repeat_payers": 37, "new_users": 259, "cumulative_revenue_rub": 21947312, "cumulative_users": 6208, "cumulative_payers": 1012, "partial": false}, {"month": "2025-08", "revenue_rub": 724674, "net_received_rub": 678173, "payments_count": 71, "unique_payers": 64, "new_payers": 34, "repeat_payers": 30, "new_users": 236, "cumulative_revenue_rub": 22671986, "cumulative_users": 6444, "cumulative_payers": 1046, "partial": false}, {"month": "2025-09", "revenue_rub": 991920, "net_received_rub": 942727, "payments_count": 227, "unique_payers": 165, "new_payers": 87, "repeat_payers": 78, "new_users": 424, "cumulative_revenue_rub": 23663906, "cumulative_users": 6868, "cumulative_payers": 1133, "partial": false}, {"month": "2025-10", "revenue_rub": 758362, "net_received_rub": 716320, "payments_count": 103, "unique_payers": 80, "new_payers": 32, "repeat_payers": 48, "new_users": 79, "cumulative_revenue_rub": 24422268, "cumulative_users": 6947, "cumulative_payers": 1165, "partial": false}, {"month": "2025-11", "revenue_rub": 1419444, "net_received_rub": 1341450, "payments_count": 67, "unique_payers": 54, "new_payers": 14, "repeat_payers": 40, "new_users": 145, "cumulative_revenue_rub": 25841712, "cumulative_users": 7092, "cumulative_payers": 1179, "partial": false}, {"month": "2025-12", "revenue_rub": 1988061, "net_received_rub": 1906586, "payments_count": 131, "unique_payers": 103, "new_payers": 35, "repeat_payers": 68, "new_users": 102, "cumulative_revenue_rub": 27829773, "cumulative_users": 7194, "cumulative_payers": 1214, "partial": false}, {"month": "2026-01", "revenue_rub": 1021938, "net_received_rub": 979086, "payments_count": 108, "unique_payers": 92, "new_payers": 56, "repeat_payers": 36, "new_users": 269, "cumulative_revenue_rub": 28851711, "cumulative_users": 7463, "cumulative_payers": 1270, "partial": false}, {"month": "2026-02", "revenue_rub": 656859, "net_received_rub": 628589, "payments_count": 138, "unique_payers": 110, "new_payers": 41, "repeat_payers": 69, "new_users": 253, "cumulative_revenue_rub": 29508570, "cumulative_users": 7716, "cumulative_payers": 1311, "partial": false}, {"month": "2026-03", "revenue_rub": 1232320, "net_received_rub": 1123242, "payments_count": 81, "unique_payers": 57, "new_payers": 7, "repeat_payers": 50, "new_users": 282, "cumulative_revenue_rub": 30740890, "cumulative_users": 7998, "cumulative_payers": 1318, "partial": false}, {"month": "2026-04", "revenue_rub": 1483961, "net_received_rub": 1389499, "payments_count": 141, "unique_payers": 96, "new_payers": 36, "repeat_payers": 60, "new_users": 197, "cumulative_revenue_rub": 32224851, "cumulative_users": 8195, "cumulative_payers": 1354, "partial": false}, {"month": "2026-05", "revenue_rub": 1014173, "net_received_rub": 936859, "payments_count": 266, "unique_payers": 214, "new_payers": 109, "repeat_payers": 105, "new_users": 552, "cumulative_revenue_rub": 33239024, "cumulative_users": 8747, "cumulative_payers": 1463, "partial": false}, {"month": "2026-06", "revenue_rub": 1157916, "net_received_rub": 1084225, "payments_count": 116, "unique_payers": 88, "new_payers": 36, "repeat_payers": 52, "new_users": 545, "cumulative_revenue_rub": 34396940, "cumulative_users": 9292, "cumulative_payers": 1499, "partial": false}, {"month": "2026-07", "revenue_rub": 1385695, "net_received_rub": 1287257, "payments_count": 179, "unique_payers": 136, "new_payers": 53, "repeat_payers": 83, "new_users": 827, "cumulative_revenue_rub": 35782635, "cumulative_users": 10119, "cumulative_payers": 1552, "partial": false}, {"month": "2026-08", "revenue_rub": 974866, "net_received_rub": 928895, "payments_count": 85, "unique_payers": 66, "new_payers": 12, "repeat_payers": 54, "new_users": 261, "cumulative_revenue_rub": 36757501, "cumulative_users": 10380, "cumulative_payers": 1564, "partial": false}, {"month": "2026-09", "revenue_rub": 1520317, "net_received_rub": 1423928, "payments_count": 148, "unique_payers": 114, "new_payers": 41, "repeat_payers": 73, "new_users": 323, "cumulative_revenue_rub": 38277818, "cumulative_users": 10703, "cumulative_payers": 1605, "partial": false}, {"month": "2026-10", "revenue_rub": 1334615, "net_received_rub": 1250787, "payments_count": 210, "unique_payers": 141, "new_payers": 35, "repeat_payers": 106, "new_users": 177, "cumulative_revenue_rub": 39612433, "cumulative_users": 10880, "cumulative_payers": 1640, "partial": false}, {"month": "2026-11", "revenue_rub": 1119660, "net_received_rub": 1080790, "payments_count": 167, "unique_payers": 118, "new_payers": 27, "repeat_payers": 91, "new_users": 148, "cumulative_revenue_rub": 40732093, "cumulative_users": 11028, "cumulative_payers": 1667, "partial": false}, {"month": "2026-12", "revenue_rub": 273611, "net_received_rub": 261060, "payments_count": 40, "unique_payers": 35, "new_payers": 4, "repeat_payers": 31, "new_users": 43, "cumulative_revenue_rub": 41005704, "cumulative_users": 11071, "cumulative_payers": 1671, "partial": true}], "deals_yearly": [{"year": "2023", "orders": 688, "paid_orders": 241, "paid_rub": 1880000, "contracted_rub": 1880000}, {"year": "2024", "orders": 13398, "paid_orders": 1129, "paid_rub": 11770000, "contracted_rub": 11770000}, {"year": "2025", "orders": 10535, "paid_orders": 1161, "paid_rub": 14840000, "contracted_rub": 15120000}, {"year": "2026", "orders": 16280, "paid_orders": 1597, "paid_rub": 13640000, "contracted_rub": 15100000}], "product_lines": [{"category": "Прочие курсы, интенсивы и практикумы", "total_rub": 12123635, "total_payments": 2241, "by_year": {"2023": {"rub": 391063, "payments": 119}, "2024": {"rub": 4564470, "payments": 722}, "2025": {"rub": 4936582, "payments": 734}, "2026": {"rub": 2231520, "payments": 666}}}, {"category": "Линейка «Превосходство над злом» / «Превосходство»", "total_rub": 9403080, "total_payments": 607, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 1448500, "payments": 14}, "2025": {"rub": 2785148, "payments": 156}, "2026": {"rub": 5169432, "payments": 437}}}, {"category": "Клуб «Навыки будущего» и подписки", "total_rub": 8482631, "total_payments": 701, "by_year": {"2023": {"rub": 1228458, "payments": 97}, "2024": {"rub": 2431375, "payments": 154}, "2025": {"rub": 2096540, "payments": 131}, "2026": {"rub": 2726258, "payments": 319}}}, {"category": "Базовые и сертификационные курсы НЛП", "total_rub": 4021707, "total_payments": 96, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 2741397, "payments": 65}, "2025": {"rub": 1015310, "payments": 21}, "2026": {"rub": 265000, "payments": 10}}}, {"category": "Элитные программы и бизнес-проекты", "total_rub": 3268140, "total_payments": 57, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 0, "payments": 0}, "2025": {"rub": 1697955, "payments": 20}, "2026": {"rub": 1570185, "payments": 37}}}, {"category": "Архитектура Правды", "total_rub": 1119650, "total_payments": 21, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 0, "payments": 0}, "2025": {"rub": 1119650, "payments": 21}, "2026": {"rub": 0, "payments": 0}}}, {"category": "Библиотека / AI-Библиотека", "total_rub": 843941, "total_payments": 294, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 327960, "payments": 193}, "2025": {"rub": 329020, "payments": 44}, "2026": {"rub": 186961, "payments": 57}}}, {"category": "Профайлинг мышления", "total_rub": 404245, "total_payments": 38, "by_year": {"2023": {"rub": 25000, "payments": 1}, "2024": {"rub": 0, "payments": 0}, "2025": {"rub": 112575, "payments": 7}, "2026": {"rub": 266670, "payments": 30}}}, {"category": "Серый кардинал", "total_rub": 396410, "total_payments": 22, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 0, "payments": 0}, "2025": {"rub": 83540, "payments": 5}, "2026": {"rub": 312870, "payments": 17}}}, {"category": "Боевое НЛП", "total_rub": 369680, "total_payments": 70, "by_year": {"2023": {"rub": 232750, "payments": 28}, "2024": {"rub": 0, "payments": 0}, "2025": {"rub": 117610, "payments": 14}, "2026": {"rub": 19320, "payments": 28}}}, {"category": "Психологические защиты", "total_rub": 353870, "total_payments": 39, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 0, "payments": 0}, "2025": {"rub": 35000, "payments": 2}, "2026": {"rub": 318870, "payments": 37}}}, {"category": "Речевые стратегии / ДНК речи / Фокусы языка", "total_rub": 189925, "total_payments": 48, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 12000, "payments": 1}, "2025": {"rub": 69080, "payments": 6}, "2026": {"rub": 108845, "payments": 41}}}, {"category": "Перезагрузка / Пересборка", "total_rub": 28790, "total_payments": 37, "by_year": {"2023": {"rub": 0, "payments": 0}, "2024": {"rub": 0, "payments": 0}, "2025": {"rub": 28790, "payments": 37}, "2026": {"rub": 0, "payments": 0}}}], "ltv_retention": {"total_unique_payers": 1671, "one_payment": 992, "two_plus_payments": 679, "three_plus_payments": 416, "five_plus_payments": 214, "ten_plus_payments": 82, "repeat_clients_pct": 40.6, "repeat_clients_revenue_rub": 32839746, "repeat_clients_revenue_pct": 80.1, "repeat_transactions_revenue_rub": 26024166, "repeat_transactions_revenue_pct": 63.5, "avg_ltv_rub": 24540, "median_ltv_rub": 5000}, "social_metrics": {"youtube_nb": {"handle": "@online.nlpinstitute", "as_of": "2026-12-19", "subscribers_dec03_audit": 997, "subscribers_dec14": 1010, "subscribers_dec19": 1030, "views_dec04": 138799, "views_dec14": 146978, "views_dec19": 155506, "videos_dec03_audit": 129, "videos_dec14": 143, "videos_dec19": 152, "shorts_dec19": 122, "long_dec19": 30, "studio_period_a_14_27nov": {"views": 1919, "watch_hours": 41.5, "net_subs": 9, "unique_reach": 1532}, "studio_period_b_28nov_13dec": {"views": 21259, "watch_hours": 165.6, "net_subs": 32, "unique_reach": 12811}}, "telegram_nb": {"handle": "@transformationmind", "subscribers_dec04": 5630, "nov_posts": 90, "nov_median_views": 278, "utm_oct_nov_orders": 121, "utm_oct_nov_rub": 556000}, "vk_institut": {"url": "vk.com/nlpinstitut", "members_dec04": 112144, "nov_posts": 64, "nov_median_views": 4802, "utm_oct_nov_orders": 51, "utm_oct_nov_rub": 473000}, "instagram": {"institut_followers_dec04": 40200, "pelekhaty_followers_dec04": 93600}, "webinars_oct_nov_2026": {"oct_registrations": 275, "nov_registrations": 565, "oct_14d_payers": 26, "oct_14d_conv_pct": 14.3, "oct_14d_rub": 340205, "nov_closed_14d_payers": 29, "nov_closed_14d_conv_pct": 9.8, "nov_closed_14d_rub": 201726}}, "audit_scorecard": {"total_checkable_claims": 21, "confirmed": 7, "partial_or_overstated": 12, "refuted_or_missed": 2, "not_fully_confirmed_pct": 67, "key_rebuttals": [{"topic": "Продажи и касса", "claim": "«Продажи не видели» / гипотеза без данных продаж", "reality": "Касса ГК за сен–ноя 2026: 3,76 млн ₽ (+25% к 2025); янв–ноя +3,7%; за всё время 41,01 млн ₽ (4 271 оплата)", "verdict": "refuted"}, {"topic": "VK vk.com/nlpinstitut", "claim": "Не замерен в аудите вообще", "reality": "112 144 участника, 64 поста в ноябре (медиана 4 802), ≈473 000 ₽ оплаченных заказов по UTM за окт–ноя", "verdict": "refuted"}, {"topic": "Связь соцсетей с деньгами", "claim": "«Охват не конвертируется в деньги»", "reality": "Только по UTM за окт–ноя: Telegram 556 000 ₽ (121 заказ) + VK ≈473 000 ₽ (51) = ≈1,03 млн ₽; ещё 843 675 ₽ без UTM", "verdict": "partial"}, {"topic": "Клуб «Навыки будущего»", "claim": "«Ядро 12–17 человек» (по явке в Zoom)", "reality": "55 на оплаченной подписке, 95 в чате; выручка клуба выросла до рекордных 2,73 млн ₽ в 2026 (319 оплат)", "verdict": "partial"}, {"topic": "Эфиры и вебинары", "claim": "«Событий вчетверо, внимания втрое меньше»", "reality": "Регистрации выросли ×2 (окт 275 → ноя 565); выросли продажи эфирных продуктов («Серый кардинал», «Психологические защиты»)", "verdict": "partial"}, {"topic": "YouTube НБ и Shorts", "claim": "997 подписчиков, «автонарезка не работает, слабее в 50 раз»", "reality": "Пауза была технической (05–24.11); после запуска 28.11 просмотры ×11 (21 259 vs 1 919), к 19.12 — 1 030 подписчиков и 155 506 просмотров (+16,7 тыс. за 15 дней); разрыв с каналом Михаила ≈27×, не 50×", "verdict": "partial"}, {"topic": "Ссылки clck.ru в Telegram", "claim": "«Половина постов ведёт на clck.ru»", "reality": "Исправлено уже в ноябре: доля clck.ru снижена до 10%, прямых ссылок на GetCourse — 48%, в 1–4.12 — 0%", "verdict": "partial"}, {"topic": "Частота постов в Telegram", "claim": "«4–5 постов в день, 114–153 в месяц»", "reality": "Реально 57–94 поста в месяц (2,5–3 в день, 90 в ноябре); аудит, вероятно, считал каждое фото в альбоме отдельным постом", "verdict": "partial"}]}};
+
+    // State
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let current = 0;
+    let scrollMode = false;
+
+    const progressFill = document.getElementById('progressFill');
+    const slideCounter = document.getElementById('slideCounter');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const drawerList = document.getElementById('drawerList');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const modeToggle = document.getElementById('modeToggle');
+    const modeLabel = document.getElementById('modeLabel');
+    const indexToggle = document.getElementById('indexToggle');
+    const drawer = document.getElementById('drawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerClose = document.getElementById('drawerClose');
+
+    // Build dots & drawer
+    slides.forEach((s, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Слайд ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+
+      const li = document.createElement('li');
+      li.className = 'drawer-item' + (i === 0 ? ' active' : '');
+      li.innerHTML = '<span class="drawer-num">' + String(i + 1).padStart(2, '0') + '</span><span>' + s.dataset.title + '</span>';
+      li.addEventListener('click', () => {
+        closeDrawer();
+        if (scrollMode) {
+          s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          updateIndicators(i);
+        } else {
+          goTo(i);
+        }
+      });
+      drawerList.appendChild(li);
+    });
+
+    const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+    const drawerItems = Array.from(drawerList.querySelectorAll('.drawer-item'));
+
+    function updateIndicators(idx) {
+      current = idx;
+      slideCounter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+      progressFill.style.width = (((idx + 1) / totalSlides) * 100) + '%';
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      drawerItems.forEach((d, i) => d.classList.toggle('active', i === idx));
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === totalSlides - 1;
+      document.body.classList.toggle('on-dark-slide', slides[idx].classList.contains('dark'));
+    }
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= totalSlides) return;
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === idx);
+        if (i === idx) s.scrollTop = 0;
+      });
+      updateIndicators(idx);
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (scrollMode) return;
+      if (drawer.classList.contains('open')) {
+        if (e.key === 'Escape') closeDrawer();
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !e.target.matches('button'))) {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === 'Home') {
+        goTo(0);
+      } else if (e.key === 'End') {
+        goTo(totalSlides - 1);
+      }
+    });
+
+    // Touch swipe navigation (deck mode only)
+    let touchStartX = 0, touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      if (scrollMode || drawer.classList.contains('open')) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (scrollMode || drawer.classList.contains('open')) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goTo(current + 1);
+        else goTo(current - 1);
+      }
+    }, { passive: true });
+
+    // Mode toggle (Slides vs Scroll)
+    modeToggle.addEventListener('click', () => {
+      scrollMode = !scrollMode;
+      document.body.classList.toggle('scroll-mode', scrollMode);
+      modeLabel.textContent = scrollMode ? 'Слайды' : 'Прокрутка';
+      if (!scrollMode) {
+        goTo(current);
+      } else {
+        setTimeout(() => slides[current].scrollIntoView({ behavior: 'auto', block: 'start' }), 30);
+      }
+    });
+
+    // Scroll spy in scroll mode
+    window.addEventListener('scroll', () => {
+      if (!scrollMode) return;
+      const mid = window.innerHeight * 0.35;
+      let activeIdx = 0;
+      slides.forEach((s, i) => {
+        const rect = s.getBoundingClientRect();
+        if (rect.top <= mid) activeIdx = i;
+      });
+      updateIndicators(activeIdx);
+    }, { passive: true });
+
+    // Drawer controls
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+    indexToggle.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    // Format helpers
+    const fmtRub = (v) => new Intl.NumberFormat('ru-RU').format(Math.round(v)) + ' ₽';
+    const fmtMln = (v) => (v / 1e6).toFixed(2).replace('.', ',') + ' млн ₽';
+
+    // Chart.js defaults
+    if (window.Chart) {
+      Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      Chart.defaults.color = '#5A6475';
+      Chart.defaults.plugins.tooltip.backgroundColor = '#12161F';
+      Chart.defaults.plugins.tooltip.titleFont = { family: "'Manrope', sans-serif", size: 13, weight: '700' };
+      Chart.defaults.plugins.tooltip.bodyFont = { family: "'Inter', sans-serif", size: 12.5 };
+      Chart.defaults.plugins.tooltip.padding = 11;
+      Chart.defaults.plugins.tooltip.cornerRadius = 10;
+
+      // 1. Slide 2: Cumulative Revenue Area Chart
+      const cumCtx = document.getElementById('cumulativeChart');
+      new Chart(cumCtx, {
+        type: 'line',
+        data: {
+          labels: DATA.monthly.map(m => m.month),
+          datasets: [{
+            label: 'Накопленная выручка, млн ₽',
+            data: DATA.monthly.map(m => +(m.cumulative_revenue_rub / 1e6).toFixed(2)),
+            borderColor: '#0E7C66',
+            backgroundColor: 'rgba(14, 124, 102, 0.12)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.28,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            pointHoverBackgroundColor: '#0E7C66'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => 'Накоплено: ' + ctx.parsed.y.toFixed(2).replace('.', ',') + ' млн ₽'
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { maxTicksLimit: 9, font: { size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(18,22,31,0.06)' },
+              ticks: { callback: (v) => v + ' млн', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // 2. Slide 3: Growth Tabbed Chart
+      let growthChart = null;
+      let activeGrowthTab = 'revenue';
+      let revSubMode = 'yearly';
+
+      const growthTitle = document.getElementById('growthChartTitle');
+      const growthBadge = document.getElementById('growthChartBadge');
+      const growthNote = document.getElementById('growthChartNote');
+      const revSubToggle = document.getElementById('revSubToggle');
+
+      function renderGrowthChart() {
+        const ctx = document.getElementById('growthChart');
+        if (growthChart) growthChart.destroy();
+
+        revSubToggle.classList.toggle('hidden', activeGrowthTab !== 'revenue');
+
+        if (activeGrowthTab === 'revenue' && revSubMode === 'yearly') {
+          growthTitle.textContent = 'Фактические поступления и законтрактованный объём по годам, млн ₽';
+          growthBadge.textContent = 'Янв–ноя: +3,7% · Осень: +25,2% YoY';
+          growthNote.textContent = '2023 — с 18.08 (4,5 мес.). 2026 — фактические поступления по 18.12 (13,18 млн ₽); законтрактовано по оплаченным и частичным заказам уже 15,10 млн ₽ (на уровне всего 2025 года — 15,12 млн ₽).';
+          growthChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['2023 (с 18.08)', '2024', '2025', '2026 (по 18–19.12)'],
+              datasets: [
+                {
+                  label: 'Факт поступлений (GetCourse)',
+                  data: DATA.yearly.map(y => +(y.revenue_rub / 1e6).toFixed(2)),
+                  backgroundColor: ['#93B9B0', '#4A9C8B', '#1F8773', '#0E7C66'],
+                  borderRadius: 8,
+                  maxBarThickness: 56
+                },
+                {
+                  label: 'Законтрактовано (оплач. + частичные)',
+                  data: DATA.deals_yearly.map(d => +(d.contracted_rub / 1e6).toFixed(2)),
+                  backgroundColor: 'rgba(18, 22, 31, 0.14)',
+                  borderColor: 'rgba(18, 22, 31, 0.35)',
+                  borderWidth: 1.5,
+                  borderRadius: 8,
+                  maxBarThickness: 56
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } },
+                tooltip: {
+                  callbacks: {
+                    label: (c) => c.dataset.label + ': ' + c.parsed.y.toFixed(2).replace('.', ',') + ' млн ₽'
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: 'rgba(18,22,31,0.06)' }, ticks: { callback: v => v + ' млн' } }
+              }
+            }
+          });
+        } else if (activeGrowthTab === 'revenue' && revSubMode === 'monthly') {
+          growthTitle.textContent = 'Помесячные поступления GetCourse (август 2023 — декабрь 2026), тыс. ₽';
+          growthBadge.textContent = '41 месяц · декабрь 2026 неполный (по 18.12)';
+          growthNote.textContent = 'Выделены осенние месяцы 2026 (сентябрь–ноябрь), давшие +25,2% год к году к осени 2025. Декабрь 2026 показан по 18.12 (273,6 тыс. ₽).';
+          const bgColors = DATA.monthly.map(m => {
+            if (m.month === '2026-09' || m.month === '2026-10' || m.month === '2026-11') return '#0E7C66';
+            if (m.partial) return '#CBD2DC';
+            return 'rgba(14, 124, 102, 0.42)';
+          });
+          growthChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: DATA.monthly.map(m => m.month),
+              datasets: [{
+                label: 'Поступления, тыс. ₽',
+                data: DATA.monthly.map(m => Math.round(m.revenue_rub / 1000)),
+                backgroundColor: bgColors,
+                borderRadius: 4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: (c) => fmtRub(DATA.monthly[c.dataIndex].revenue_rub) + ' (' + DATA.monthly[c.dataIndex].payments_count + ' оплат)'
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false }, ticks: { maxTicksLimit: 10, font: { size: 11 } } },
+                y: { beginAtZero: true, grid: { color: 'rgba(18,22,31,0.06)' }, ticks: { callback: v => v + ' тыс.' } }
+              }
+            }
+          });
+        } else if (activeGrowthTab === 'orders') {
+          growthTitle.textContent = 'Рост операционной активности: заказы и полученные оплаты';
+          growthBadge.textContent = 'Заказы +54,5% · Оплаты +40,2% (2026 vs 2025)';
+          growthNote.textContent = 'В 2026 году оформлено 16 280 заказов (+54,5% к 2025) и получено 1 679 оплат (+40,2% к 2025) от рекордных 669 уникальных плательщиков.';
+          growthChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['2023 (с 18.08)', '2024', '2025', '2026 (по 18–19.12)'],
+              datasets: [
+                {
+                  label: 'Заказы (deals)',
+                  data: DATA.deals_yearly.map(d => d.orders),
+                  backgroundColor: 'rgba(90, 100, 117, 0.25)',
+                  borderRadius: 8,
+                  yAxisID: 'y'
+                },
+                {
+                  label: 'Полученные оплаты',
+                  data: DATA.yearly.map(y => y.payments_count),
+                  type: 'line',
+                  borderColor: '#0E7C66',
+                  backgroundColor: '#0E7C66',
+                  borderWidth: 3,
+                  pointRadius: 5,
+                  tension: 0.25,
+                  yAxisID: 'y1'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+              scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, position: 'left', title: { display: true, text: 'Заказы' }, grid: { color: 'rgba(18,22,31,0.06)' } },
+                y1: { beginAtZero: true, position: 'right', title: { display: true, text: 'Оплаты' }, grid: { drawOnChartArea: false } }
+              }
+            }
+          });
+        } else if (activeGrowthTab === 'users') {
+          growthTitle.textContent = 'Рост базы GetCourse: новые регистрации в год и накопленный итог';
+          growthBadge.textContent = '11 071 пользователь · +54,0% регистраций в 2026';
+          growthNote.textContent = 'В 2026 году (по 13.12) в базу пришло 3 877 новых пользователей — на 54% больше, чем за весь 2025 год (2 518), и выше рекорда 2024 года (3 619).';
+          let acc = 0;
+          const cumUsers = DATA.yearly.map(y => (acc += y.new_users));
+          growthChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['2023 (с 09.08)', '2024', '2025', '2026 (по 13.12)'],
+              datasets: [
+                {
+                  label: 'Новых пользователей за год',
+                  data: DATA.yearly.map(y => y.new_users),
+                  backgroundColor: ['#A7C8C0', '#5FA899', '#7C8798', '#0E7C66'],
+                  borderRadius: 8,
+                  maxBarThickness: 58,
+                  yAxisID: 'y'
+                },
+                {
+                  label: 'Накопленная база',
+                  data: cumUsers,
+                  type: 'line',
+                  borderColor: '#12161F',
+                  backgroundColor: '#12161F',
+                  borderWidth: 2.5,
+                  pointRadius: 5,
+                  tension: 0.25,
+                  yAxisID: 'y1'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+              scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, position: 'left', title: { display: true, text: 'Новых / год' }, grid: { color: 'rgba(18,22,31,0.06)' } },
+                y1: { beginAtZero: true, position: 'right', title: { display: true, text: 'Всего в базе' }, grid: { drawOnChartArea: false } }
+              }
+            }
+          });
+        }
+      }
+
+      renderGrowthChart();
+
+      document.querySelectorAll('#growthTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#growthTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeGrowthTab = btn.dataset.tab;
+          renderGrowthChart();
+        });
+      });
+
+      document.querySelectorAll('#revSubToggle .sub-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#revSubToggle .sub-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          revSubMode = btn.dataset.mode;
+          renderGrowthChart();
+        });
+      });
+
+      // 3. Slide 4: Product Ecosystem Chart
+      let prodChart = null;
+      let prodMode = 'flagships';
+      const prodTitle = document.getElementById('prodChartTitle');
+
+      function findProd(substr) {
+        return DATA.product_lines.find(p => p.category.includes(substr));
+      }
+
+      function renderProductChart() {
+        const ctx = document.getElementById('productChart');
+        if (prodChart) prodChart.destroy();
+
+        if (prodMode === 'flagships') {
+          prodTitle.textContent = 'Динамика ключевых продуктовых линеек по годам, млн ₽';
+          const pPre = findProd('Превосходство над злом');
+          const pClub = findProd('Клуб');
+          const pElite = findProd('Элитные');
+          const pBase = findProd('Базовые');
+          prodChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['2023', '2024', '2025', '2026 (по 18.12)'],
+              datasets: [
+                {
+                  label: '«Превосходство над злом»',
+                  data: ['2023','2024','2025','2026'].map(y => +(pPre.by_year[y].rub / 1e6).toFixed(2)),
+                  backgroundColor: '#0E7C66',
+                  borderRadius: 6
+                },
+                {
+                  label: 'Клуб «Навыки будущего»',
+                  data: ['2023','2024','2025','2026'].map(y => +(pClub.by_year[y].rub / 1e6).toFixed(2)),
+                  backgroundColor: '#29495C',
+                  borderRadius: 6
+                },
+                {
+                  label: 'Элитные и бизнес-программы',
+                  data: ['2023','2024','2025','2026'].map(y => +(pElite.by_year[y].rub / 1e6).toFixed(2)),
+                  backgroundColor: '#C87D18',
+                  borderRadius: 6
+                },
+                {
+                  label: 'Базовые курсы НЛП',
+                  data: ['2023','2024','2025','2026'].map(y => +(pBase.by_year[y].rub / 1e6).toFixed(2)),
+                  backgroundColor: '#9AA4B2',
+                  borderRadius: 6
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11.5 } } },
+                tooltip: {
+                  callbacks: {
+                    label: c => c.dataset.label + ': ' + c.parsed.y.toFixed(2).replace('.', ',') + ' млн ₽'
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: 'rgba(18,22,31,0.06)' }, ticks: { callback: v => v + ' млн' } }
+              }
+            }
+          });
+        } else {
+          prodTitle.textContent = 'Быстрорастущие линейки 2026 vs 2025, тыс. ₽';
+          const items = [
+            { name: 'Психологические защиты', p: findProd('Психологические защиты') },
+            { name: 'Серый кардинал', p: findProd('Серый кардинал') },
+            { name: 'Профайлинг мышления', p: findProd('Профайлинг') },
+            { name: 'Речевые стратегии / ДНК речи', p: findProd('Речевые стратегии') }
+          ];
+          prodChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: items.map(i => i.name),
+              datasets: [
+                {
+                  label: '2025, тыс. ₽',
+                  data: items.map(i => Math.round(i.p.by_year['2025'].rub / 1000)),
+                  backgroundColor: 'rgba(90, 100, 117, 0.30)',
+                  borderRadius: 6
+                },
+                {
+                  label: '2026 (по 18.12), тыс. ₽',
+                  data: items.map(i => Math.round(i.p.by_year['2026'].rub / 1000)),
+                  backgroundColor: '#0E7C66',
+                  borderRadius: 6
+                }
+              ]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12 } },
+                tooltip: {
+                  callbacks: {
+                    label: c => c.dataset.label + ': ' + c.parsed.x + ' тыс. ₽'
+                  }
+                }
+              },
+              scales: {
+                x: { beginAtZero: true, grid: { color: 'rgba(18,22,31,0.06)' }, ticks: { callback: v => v + ' тыс.' } },
+                y: { grid: { display: false } }
+              }
+            }
+          });
+        }
+      }
+      renderProductChart();
+
+      document.querySelectorAll('#productToggle .sub-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#productToggle .sub-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          prodMode = btn.dataset.pmode;
+          renderProductChart();
+        });
+      });
+
+      // 4. Slide 5: Retention Donut Chart
+      const retCtx = document.getElementById('retentionDonut');
+      const repRev = DATA.ltv_retention.repeat_clients_revenue_rub;
+      const oneRev = 41005704 - repRev;
+      new Chart(retCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Повторные клиенты (2+ оплаты)', 'Разовые покупатели (1 оплата)'],
+          datasets: [{
+            data: [+(repRev / 1e6).toFixed(2), +(oneRev / 1e6).toFixed(2)],
+            backgroundColor: ['#0E7C66', '#DDE2E8'],
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '66%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 11, padding: 10, font: { size: 11.5 } } },
+            tooltip: {
+              callbacks: {
+                label: (c) => c.label + ': ' + c.parsed.toFixed(2).replace('.', ',') + ' млн ₽ (' + (c.dataIndex === 0 ? '80,1%' : '19,9%') + ')'
+              }
+            }
+          }
+        }
+      });
+
+      // 5. Slide 6: YouTube Studio Comparison Bar Chart
+      const ytCtx = document.getElementById('youtubeChart');
+      const ytA = DATA.social_metrics.youtube_nb.studio_period_a_14_27nov;
+      const ytB = DATA.social_metrics.youtube_nb.studio_period_b_28nov_13dec;
+      new Chart(ytCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Просмотры', 'Уникальный охват'],
+          datasets: [
+            {
+              label: '14–27 ноя (пауза)',
+              data: [ytA.views, ytA.unique_reach],
+              backgroundColor: '#CBD2DC',
+              borderRadius: 6
+            },
+            {
+              label: '28 ноя – 13 дек (после запуска)',
+              data: [ytB.views, ytB.unique_reach],
+              backgroundColor: '#0E7C66',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: c => c.dataset.label + ': ' + new Intl.NumberFormat('ru-RU').format(c.parsed.x)
+              }
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: 'rgba(18,22,31,0.06)' }, ticks: { font: { size: 11 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 11.5 } } }
+          }
+        }
+      });
+    }
+
+    // Slide 7: Audit Filterable Table
+    const auditBody = document.getElementById('auditTableBody');
+    const auditTableWrap = document.getElementById('auditTableWrap');
+    const auditDistortionsWrap = document.getElementById('auditDistortionsWrap');
+
+    function renderAuditTable(filter) {
+      if (filter === 'distortions') {
+        auditTableWrap.classList.add('hidden');
+        auditDistortionsWrap.classList.remove('hidden');
+        return;
+      }
+      auditTableWrap.classList.remove('hidden');
+      auditDistortionsWrap.classList.add('hidden');
+
+      const rows = DATA.audit_scorecard.key_rebuttals.filter(r => filter === 'all' || r.verdict === filter);
+      auditBody.innerHTML = rows.map(r => {
+        const badge = r.verdict === 'refuted'
+          ? '<span class="badge badge-crimson">Опровергнуто</span>'
+          : '<span class="badge badge-amber">Завышено / контекст</span>';
+        return '<tr>' +
+          '<td><strong>' + r.topic + '</strong></td>' +
+          '<td class="muted">' + r.claim + '</td>' +
+          '<td>' + r.reality + '</td>' +
+          '<td>' + badge + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    renderAuditTable('all');
+
+    document.querySelectorAll('#auditTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#auditTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderAuditTable(btn.dataset.filter);
+      });
+    });
+
+    updateIndicators(0);
+  </script>
+</body>
+</html>
